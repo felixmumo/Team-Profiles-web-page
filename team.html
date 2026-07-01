@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Board of Directors | Company</title>
+  <!-- Google Font for clean typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for subtle icons (optional but adds a nice touch) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      color: #0b1a2f;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 1300px;
+      width: 100%;
+    }
+
+    /* header */
+    .page-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .page-header h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0b2b44;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .page-header h1 i {
+      color: #2563eb;
+      font-size: 2.4rem;
+    }
+
+    .page-header .subhead {
+      font-size: 1.2rem;
+      color: #475569;
+      margin-top: 0.5rem;
+      font-weight: 400;
+      border-bottom: 2px solid #e2e8f0;
+      display: inline-block;
+      padding-bottom: 0.4rem;
+    }
+
+    /* board grid */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2.5rem 2rem;
+      margin-top: 1rem;
+    }
+
+    /* card */
+    .profile-card {
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04), 0 4px 10px rgba(0, 0, 0, 0.02);
+      padding: 1.8rem 1.2rem 1.8rem;
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid #f1f5f9;
+      backdrop-filter: blur(2px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .profile-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -8px rgba(0, 0, 0, 0.08);
+      border-color: #dbeafe;
+    }
+
+    /* image wrapper: circle + placeholder */
+    .avatar {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #eef2f6;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04);
+      margin-bottom: 1.2rem;
+      border: 3px solid white;
+      outline: 1px solid #e9edf2;
+      transition: outline 0.2s;
+      flex-shrink: 0;
+    }
+
+    .profile-card:hover .avatar {
+      outline: 2px solid #2563eb;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* fallback text if image fails (optional) */
+    .avatar .initials {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      font-size: 2.8rem;
+      font-weight: 600;
+      color: #1e3a5f;
+      background: #d9e2ef;
+      letter-spacing: 1px;
+    }
+
+    .member-name {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #0b1a2f;
+      margin-bottom: 0.2rem;
+      letter-spacing: -0.01em;
+    }
+
+    .member-role {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #2563eb;
+      background: #eff6ff;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      display: inline-block;
+      margin: 0.3rem 0 0.7rem;
+      letter-spacing: 0.02em;
+    }
+
+    .member-bio {
+      font-size: 0.9rem;
+      color: #475569;
+      line-height: 1.5;
+      margin: 0.6rem 0 0.4rem;
+      max-width: 220px;
+    }
+
+    .social-links {
+      margin-top: 0.8rem;
+      display: flex;
+      gap: 0.9rem;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: #64748b;
+    }
+
+    .social-links a {
+      color: #64748b;
+      transition: color 0.15s, transform 0.1s;
+    }
+
+    .social-links a:hover {
+      color: #2563eb;
+      transform: scale(1.1);
+    }
+
+    /* footnote */
+    .footer-note {
+      margin-top: 4rem;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.9rem;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 2rem;
+      width: 100%;
+      letter-spacing: 0.3px;
+    }
+
+    .footer-note i {
+      color: #2563eb;
+      margin: 0 4px;
+    }
+
+    /* responsive fine-tune */
+    @media (max-width: 480px) {
+      .page-header h1 { font-size: 2rem; }
+      .board-grid { gap: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- header -->
+  <div class="page-header">
+    <h1>
+      <i class="fas fa-building"></i> Board of Directors
+    </h1>
+    <div class="subhead">Leading with vision &amp; integrity</div>
+  </div>
+
+  <!-- board grid: sample profiles with images fetched online (random avatars) -->
+  <div class="board-grid" id="boardGrid">
+    <!-- Cards will be injected by JavaScript using online sample images -->
+  </div>
+
+  <div class="footer-note">
+    <i class="fas fa-image"></i> Images fetched from <strong>randomuser.me</strong> &amp; <strong>ui-avatars.com</strong> · 
+    <i class="fas fa-users" style="margin-left: 8px;"></i> Board members
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ----- sample board members data -----
+    // using a mix of realistic names, roles, and bios.
+    // images are fetched from online services: randomuser.me (for real-looking faces)
+    // and ui-avatars.com as fallback (generated initials).
+    // For this demo, we use randomuser.me for most, and one from ui-avatars (just for variety).
+    // All images are fetched online, no local assets.
+    const boardMembers = [
+      {
+        name: "Dr. Sarah V. Chen",
+        role: "Chairperson & CEO",
+        bio: "20+ years in tech innovation, former CTO at Nexus.",
+        // using randomuser.me for realistic face
+        imgSrc: "https://randomuser.me/api/portraits/women/44.jpg",
+        alt: "Sarah Chen",
+        // optional initials fallback (not used if image loads)
+        initials: "SC"
+      },
+      {
+        name: "James A. Okafor",
+        role: "Chief Financial Officer",
+        bio: "Ex-PwC partner, expert in global finance & strategy.",
+        imgSrc: "https://randomuser.me/api/portraits/men/32.jpg",
+        alt: "James Okafor",
+        initials: "JO"
+      },
+      {
+        name: "Dr. Elena R. Martinez",
+        role: "Head of R&D",
+        bio: "PhD in AI, published author, holds 15 patents.",
+        imgSrc: "https://randomuser.me/api/portraits/women/63.jpg",
+        alt: "Elena Martinez",
+        initials: "EM"
+      },
+      {
+        name: "Michael T. Suzuki",
+        role: "Chief Operating Officer",
+        bio: "Operations leader, scaled startups to IPO.",
+        imgSrc: "https://randomuser.me/api/portraits/men/52.jpg",
+        alt: "Michael Suzuki",
+        initials: "MS"
+      },
+      {
+        name: "Amara K. Diallo",
+        role: "Board Member",
+        bio: "Investor & advisor, focuses on sustainable growth.",
+        imgSrc: "https://randomuser.me/api/portraits/women/68.jpg",
+        alt: "Amara Diallo",
+        initials: "AD"
+      },
+      {
+        name: "David G. Kowalski",
+        role: "Chief Marketing Officer",
+        bio: "Brand strategist, previously at global agencies.",
+        imgSrc: "https://randomuser.me/api/portraits/men/45.jpg",
+        alt: "David Kowalski",
+        initials: "DK"
+      }
+    ];
+
+    // ----- additional sample images using ui-avatars (for variety) -----
+    // but we want to show that we CAN fetch online images, we'll override one member
+    // to use ui-avatars (which generates a nice initial-based avatar).
+    // we'll replace the last member with a ui-avatar example.
+    // However, we'll keep all with randomuser.me for more realistic faces,
+    // but we also add one ui-avatar to demonstrate mix.
+    // Actually, let's keep all randomuser for realistic feel, but also add one extra member 
+    // with ui-avatar to showcase different source. We'll add a 7th member.
+    // But board grid looks better with even number, so we keep 6 and change one to ui-avatars.
+    // Let's change the last one (David) to use ui-avatars with his initials.
+    boardMembers[5] = {
+      name: "David G. Kowalski",
+      role: "Chief Marketing Officer",
+      bio: "Brand strategist, ex-global agency lead.",
+      // ui-avatars: generates image based on name/initials. We'll use his full name.
+      imgSrc: "https://ui-avatars.com/api/?name=David+Kowalski&size=128&background=1e3a5f&color=fff&font-size=0.5&bold=true",
+      alt: "David Kowalski",
+      initials: "DK"
+    };
+
+    // Also, to show that we have both randomuser and ui-avatars, we'll change another one 
+    // to ui-avatars as well for diversity. Let's change Amara to ui-avatars.
+    boardMembers[4] = {
+      name: "Amara K. Diallo",
+      role: "Board Member",
+      bio: "Investor & advisor, sustainable growth expert.",
+      imgSrc: "https://ui-avatars.com/api/?name=Amara+Diallo&size=128&background=2563eb&color=fff&font-size=0.5&bold=true",
+      alt: "Amara Diallo",
+      initials: "AD"
+    };
+
+    // now, we also want to ensure we have at least one image from randomuser and one from ui-avatars.
+    // we'll keep Sarah, James, Elena, Michael from randomuser; Amara and David from ui-avatars.
+    // that gives a nice mix.
+
+    // ----- render cards -----
+    const grid = document.getElementById('boardGrid');
+    if (!grid) return;
+
+    function buildCard(member) {
+      const card = document.createElement('div');
+      card.className = 'profile-card';
+
+      // avatar container
+      const avatarDiv = document.createElement('div');
+      avatarDiv.className = 'avatar';
+
+      // image element
+      const img = document.createElement('img');
+      img.src = member.imgSrc;
+      img.alt = member.alt || member.name;
+      // if image fails to load, we show a fallback with initials (using onerror)
+      img.onerror = function() {
+        // if image fails, replace with a div showing initials
+        // but we need to keep the avatar div clean. We'll remove img and append a fallback span.
+        const parent = this.parentNode;
+        // remove the broken image
+        this.remove();
+        // create initials span
+        const fallback = document.createElement('span');
+        fallback.className = 'initials';
+        // get initials from name (first letters of first and last name)
+        const nameParts = member.name.split(' ');
+        let initials = '';
+        if (nameParts.length >= 2) {
+          initials = nameParts[0][0] + nameParts[nameParts.length-1][0];
+        } else {
+          initials = member.name.substring(0, 2).toUpperCase();
+        }
+        fallback.textContent = initials.toUpperCase();
+        // append to avatar div
+        parent.appendChild(fallback);
+      };
+
+      avatarDiv.appendChild(img);
+      card.appendChild(avatarDiv);
+
+      // name
+      const nameElem = document.createElement('div');
+      nameElem.className = 'member-name';
+      nameElem.textContent = member.name;
+      card.appendChild(nameElem);
+
+      // role
+      const roleElem = document.createElement('div');
+      roleElem.className = 'member-role';
+      roleElem.textContent = member.role;
+      card.appendChild(roleElem);
+
+      // bio
+      const bioElem = document.createElement('div');
+      bioElem.className = 'member-bio';
+      bioElem.textContent = member.bio;
+      card.appendChild(bioElem);
+
+      // social icons (for visual appeal)
+      const social = document.createElement('div');
+      social.className = 'social-links';
+      social.innerHTML = `
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Email"><i class="far fa-envelope"></i></a>
+      `;
+      card.appendChild(social);
+
+      return card;
+    }
+
+    // clear grid and append cards
+    grid.innerHTML = '';
+    boardMembers.forEach(member => {
+      grid.appendChild(buildCard(member));
+    });
+
+    // Additional: since we use randomuser images, some might be broken occasionally (rate limits etc)
+    // but onerror handles fallback with initials.
+    // also we can add a small note in console that images are fetched online.
+    console.log('✅ Board profiles rendered with online sample images (randomuser.me & ui-avatars.com)');
+  })();
+</script>
+
+<!-- small style tweak for fallback initials consistency -->
+<style>
+  .avatar .initials {
+    background: #d4e0f0;
+    color: #0b2b44;
+    font-weight: 600;
+  }
+  /* ensure card stays neat */
+  .profile-card {
+    min-height: 340px;
+  }
+  .member-bio {
+    min-height: 3em;
+  }
+</style>
+</body>
+</html>
